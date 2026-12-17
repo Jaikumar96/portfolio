@@ -16,9 +16,9 @@ export const aboutData = {
     healthcare and learning management solutions. Proven track record of optimizing performance, 
     scalability, and security with data-driven development and AI-driven solutions.`,
   highlights: [
-    { label: 'CGPA in IT', value: 8.2 },
+    { label: 'CGPA in IT', value: 8.4 },
     { label: 'Healthcare Projects', value: 3 },
-    { label: 'LeetCode Problems', value: 50 },
+    { label: 'LeetCode Problems', value: 100 },
     { label: 'Professional Internships', value: 2 },
   ],
 };
@@ -168,7 +168,7 @@ export const certifications = [
 export const achievements = [
   {
     id: 1,
-    title: '50+ LeetCode Problems Solved',
+    title: '100+ LeetCode Problems Solved',
     description: 'Active problem solver on LeetCode platform',
     icon: 'code',
     link: 'https://leetcode.com/u/Jaikumarfocus/',
@@ -194,6 +194,6 @@ export const education = {
   degree: 'Bachelor of Technology',
   field: 'Information Technology',
   duration: 'Nov 2022 - Nov 2026',
-  cgpa: 8.2,
+  cgpa: 8.4,
   location: 'Chennai, Tamil Nadu, India',
 };

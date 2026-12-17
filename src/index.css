@@ -4,12 +4,23 @@
 
 @layer base {
   * {
-    @apply border-gray-200 dark:border-dark-border;
+    @apply border-black dark:border-white;
   }
   
   body {
-    @apply bg-white dark:bg-dark-bg text-gray-900 dark:text-gray-100 transition-colors duration-300;
-    font-family: 'Inter Variable', system-ui, sans-serif;
+    background-color: #FFFDF5;
+    color: #000000;
+    @apply transition-colors duration-300 font-sans antialiased;
+  }
+
+  .dark body {
+    background-color: #0F0F14;
+    color: #FFFFFF;
+  }
+
+  ::selection {
+    background-color: #FFE600;
+    color: #000000;
   }
 
   html {
@@ -26,69 +37,102 @@
     @apply max-w-7xl mx-auto;
   }
 
-  .btn-primary {
-    @apply px-6 py-3 bg-mocha-600 hover:bg-mocha-700 text-white rounded-lg font-medium transition-all duration-300 transform hover:scale-105 hover:shadow-lg;
+  /* Neubrutalist Core UI Components */
+  .neo-box {
+    @apply border-[3px] border-black dark:border-white bg-white dark:bg-neo-dark-card shadow-neo dark:shadow-neo-dark transition-all duration-200;
   }
 
-  .btn-secondary {
-    @apply px-6 py-3 bg-transparent border-2 border-mocha-600 text-mocha-600 dark:text-mocha-400 hover:bg-mocha-600 hover:text-white rounded-lg font-medium transition-all duration-300;
+  .neo-btn-primary {
+    @apply px-6 py-3 bg-neo-yellow hover:bg-yellow-300 text-black font-display font-bold text-base border-[3px] border-black dark:border-white shadow-neo dark:shadow-neo-dark hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-none transition-all duration-150 cursor-pointer inline-flex items-center gap-2;
   }
 
-  .card {
-    @apply bg-white dark:bg-dark-card rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-dark-border;
+  .neo-btn-secondary {
+    @apply px-6 py-3 bg-neo-cyan hover:bg-cyan-300 text-black font-display font-bold text-base border-[3px] border-black dark:border-white shadow-neo dark:shadow-neo-dark hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-none transition-all duration-150 cursor-pointer inline-flex items-center gap-2;
+  }
+
+  .neo-btn-pink {
+    @apply px-6 py-3 bg-neo-pink text-white font-display font-bold text-base border-[3px] border-black dark:border-white shadow-neo dark:shadow-neo-dark hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-none transition-all duration-150 cursor-pointer inline-flex items-center gap-2;
+  }
+
+  .neo-card {
+    @apply border-[3px] border-black dark:border-white bg-white dark:bg-neo-dark-card shadow-neo dark:shadow-neo-dark hover:shadow-neo-lg dark:hover:shadow-neo-dark-lg hover:-translate-y-1.5 transition-all duration-200 rounded-2xl overflow-hidden;
+  }
+
+  .neo-badge {
+    @apply px-3 py-1 bg-neo-yellow text-black font-display font-bold text-xs uppercase tracking-wider border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#FFF] inline-block;
+  }
+
+  .neo-tag {
+    @apply px-2.5 py-1 bg-gray-100 dark:bg-gray-800 text-black dark:text-white font-mono text-xs font-semibold border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#FFF];
   }
 
   .section-title {
-    @apply text-4xl md:text-5xl font-display font-bold text-gray-900 dark:text-white mb-4;
+    @apply text-4xl md:text-6xl font-display font-black text-black dark:text-white tracking-tight uppercase mb-3;
   }
 
   .section-subtitle {
-    @apply text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-12;
+    @apply text-lg md:text-xl font-sans text-gray-700 dark:text-gray-300 mb-12 max-w-2xl font-medium;
+  }
+
+  /* Backwards compatibility classes mapped to Neubrutalism */
+  .btn-primary {
+    @apply neo-btn-primary;
+  }
+
+  .btn-secondary {
+    @apply neo-btn-secondary;
+  }
+
+  .card {
+    @apply neo-card;
   }
 
   .glassmorphism {
-    @apply bg-white/70 dark:bg-dark-card/70 backdrop-blur-lg border border-gray-200/50 dark:border-dark-border/50;
+    @apply bg-white/90 dark:bg-neo-dark-card/90 backdrop-blur-md border-[3px] border-black dark:border-white shadow-neo dark:shadow-neo-dark;
   }
 }
 
 @layer utilities {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-mocha-600 to-mocha-800;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-black via-neo-pink to-neo-purple dark:from-neo-yellow dark:via-neo-cyan dark:to-neo-pink;
   }
 
-  .animate-gradient {
-    background-size: 200% 200%;
-    animation: gradient 3s ease infinite;
+  .neo-dot-pattern {
+    background-image: radial-gradient(#000000 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
   }
 
-  @keyframes gradient {
-    0%, 100% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
+  .dark .neo-dot-pattern {
+    background-image: radial-gradient(#333344 1.5px, transparent 1.5px);
+  }
+
+  .neo-grid-pattern {
+    background-size: 32px 32px;
+    background-image: 
+      linear-gradient(to right, rgba(0, 0, 0, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  }
+
+  .dark .neo-grid-pattern {
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
   }
 }
 
-/* Custom Scrollbar */
+/* Custom Neubrutalism Scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 12px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-gray-100 dark:bg-dark-bg;
+  @apply bg-neo-bg dark:bg-neo-dark-bg border-l-[3px] border-black dark:border-white;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-mocha-500 rounded-full;
+  @apply bg-neo-yellow border-[3px] border-black dark:border-white shadow-[2px_2px_0px_#000];
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-mocha-600;
-}
-
-/* Selection */
-::selection {
-  @apply bg-mocha-500 text-white;
+  @apply bg-yellow-400;
 }

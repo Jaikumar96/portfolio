@@ -29,16 +29,16 @@ const ScrollToTop = () => {
     <AnimatePresence>
       {isVisible && (
         <motion.button
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.5 }}
-          whileHover={{ scale: 1.1 }}
+          initial={{ opacity: 0, scale: 0.5, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.5, y: 20 }}
+          whileHover={{ scale: 1.12, y: -6, rotate: -4 }}
           whileTap={{ scale: 0.9 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-40 p-4 bg-mocha-600 text-white rounded-full shadow-lg hover:bg-mocha-700 transition-colors"
+          className="fixed bottom-8 right-8 z-50 p-4 bg-neo-yellow dark:bg-neo-purple text-black dark:text-white border-[3px] border-black dark:border-white shadow-[4px_4px_0px_#000] dark:shadow-[4px_4px_0px_#FFF] rounded-2xl cursor-pointer group"
           aria-label="Scroll to top"
         >
-          <FiArrowUp size={24} />
+          <FiArrowUp size={24} className="stroke-[3] transition-transform group-hover:-translate-y-0.5" />
         </motion.button>
       )}
     </AnimatePresence>

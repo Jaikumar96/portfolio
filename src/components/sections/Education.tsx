@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FiMapPin, FiCalendar, FiAward } from 'react-icons/fi';
+import { FiMapPin, FiCalendar, FiAward, FiBookOpen } from 'react-icons/fi';
 import { useInView } from '../../hooks/useAnimations';
 import { education } from '../../constants/data';
 
@@ -7,87 +7,116 @@ const Education = () => {
   const [ref, isInView] = useInView(0.3);
 
   return (
-    <section id="education" className="section-padding bg-white dark:bg-dark-bg" ref={ref as any}>
-      <div className="container-custom">
+    <section id="education" className="section-padding bg-neo-bg dark:bg-neo-dark-bg relative" ref={ref as any}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          className="text-center mb-16"
+          className="text-center max-w-3xl mx-auto mb-16"
         >
-          <h2 className="section-title">Education</h2>
-          <p className="section-subtitle">My academic background</p>
+          <div className="inline-block bg-neo-cyan text-black px-4 py-1 border-[3px] border-black dark:border-white shadow-neo-sm font-display font-black text-xs uppercase tracking-widest mb-3">
+            ACADEMIC QUALIFICATION
+          </div>
+          <h2 className="section-title">EDUCATION</h2>
+          <p className="section-subtitle mx-auto">
+            Bachelor of Technology in Information Technology.
+          </p>
         </motion.div>
 
         {/* Education Card */}
         <div className="max-w-3xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 30, scale: 0.95 }}
-            animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
-            whileHover={{ scale: 1.02, y: -5 }}
-            className="card p-8"
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            whileHover={{ y: -6, rotate: 1 }}
+            className="neo-card bg-white dark:bg-neo-dark-card border-[3px] overflow-hidden"
           >
-            {/* Institution Logo Placeholder */}
-            <div className="flex items-center justify-center w-20 h-20 bg-gradient-to-br from-mocha-400 to-mocha-600 rounded-lg mb-6 mx-auto">
-              <span className="text-3xl text-white font-bold">
-                {education.institution.split(' ').map((word) => word[0]).join('').slice(0, 3)}
-              </span>
-            </div>
-
-            {/* Institution Name */}
-            <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white text-center mb-2">
-              {education.institution}
-            </h3>
-
-            {/* Degree */}
-            <p className="text-lg md:text-xl text-mocha-600 dark:text-mocha-400 font-semibold text-center mb-6">
-              {education.degree} in {education.field}
-            </p>
-
-            {/* Details Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-              {/* Duration */}
-              <div className="flex items-center justify-center gap-2 p-4 bg-gray-50 dark:bg-dark-card rounded-lg">
-                <FiCalendar className="text-mocha-600 dark:text-mocha-400" size={20} />
+            {/* Top Folder Header */}
+            <div className="bg-neo-yellow text-black border-b-[3px] border-black p-6 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 bg-black text-neo-yellow border-2 border-black rounded-xl flex items-center justify-center font-display font-black text-xl shadow-[2px_2px_0px_#FFF]">
+                  <FiBookOpen size={24} />
+                </div>
                 <div>
-                  <div className="text-xs text-gray-500 dark:text-gray-500">Duration</div>
-                  <div className="font-semibold text-gray-900 dark:text-white text-sm">
-                    {education.duration}
-                  </div>
+                  <span className="neo-badge text-[10px]">B.TECH IN INFORMATION TECHNOLOGY</span>
+                  <h3 className="font-display font-black text-2xl uppercase tracking-tight mt-0.5">
+                    {education.degree}
+                  </h3>
                 </div>
               </div>
 
-              {/* CGPA */}
-              <div className="flex items-center justify-center gap-2 p-4 bg-gray-50 dark:bg-dark-card rounded-lg">
-                <FiAward className="text-mocha-600 dark:text-mocha-400" size={20} />
-                <div>
-                  <div className="text-xs text-gray-500 dark:text-gray-500">CGPA</div>
-                  <div className="font-semibold text-gray-900 dark:text-white text-sm">
-                    {education.cgpa} / 10.0
-                  </div>
-                </div>
-              </div>
-
-              {/* Location */}
-              <div className="flex items-center justify-center gap-2 p-4 bg-gray-50 dark:bg-dark-card rounded-lg">
-                <FiMapPin className="text-mocha-600 dark:text-mocha-400" size={20} />
-                <div>
-                  <div className="text-xs text-gray-500 dark:text-gray-500">Location</div>
-                  <div className="font-semibold text-gray-900 dark:text-white text-sm">
-                    {education.location}
-                  </div>
-                </div>
+              <div className="bg-neo-pink text-white font-display font-black text-sm px-4 py-2 border-2 border-black shadow-[3px_3px_0px_#000]">
+                CGPA: {education.cgpa} / 10.0
               </div>
             </div>
 
-            {/* Highlight Badge */}
-            <div className="text-center">
-              <span className="inline-block px-4 py-2 bg-mocha-100 dark:bg-mocha-900 text-mocha-700 dark:text-mocha-300 font-semibold rounded-full">
-                Outstanding Academic Performance
-              </span>
+            <div className="p-8 space-y-6">
+              {/* Institution Title */}
+              <div>
+                <h4 className="font-display font-black text-2xl uppercase tracking-tight text-black dark:text-white">
+                  {education.institution}
+                </h4>
+                <p className="font-sans text-base text-gray-700 dark:text-gray-300 font-semibold mt-1">
+                  Field of Study: {education.field}
+                </p>
+              </div>
+
+              {/* Details Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                
+                {/* Duration */}
+                <div className="bg-neo-cyan/30 dark:bg-neo-cyan/10 border-2 border-black dark:border-white p-4 rounded-xl shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#FFF] flex items-center gap-3">
+                  <FiCalendar className="text-neo-pink dark:text-neo-yellow text-xl shrink-0" />
+                  <div>
+                    <div className="font-mono text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase">DURATION</div>
+                    <div className="font-display font-bold text-sm text-black dark:text-white">
+                      {education.duration}
+                    </div>
+                  </div>
+                </div>
+
+                {/* CGPA */}
+                <div className="bg-neo-lime/40 dark:bg-neo-lime/10 border-2 border-black dark:border-white p-4 rounded-xl shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#FFF] flex items-center gap-3">
+                  <FiAward className="text-black dark:text-white text-xl shrink-0" />
+                  <div>
+                    <div className="font-mono text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase">PERFORMANCE</div>
+                    <div className="font-display font-bold text-sm text-black dark:text-white">
+                      {education.cgpa} CGPA (FIRST CLASS)
+                    </div>
+                  </div>
+                </div>
+
+                {/* Location */}
+                <div className="bg-neo-pink/20 dark:bg-neo-pink/10 border-2 border-black dark:border-white p-4 rounded-xl shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#FFF] flex items-center gap-3">
+                  <FiMapPin className="text-neo-cyan text-xl shrink-0" />
+                  <div>
+                    <div className="font-mono text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase">LOCATION</div>
+                    <div className="font-display font-bold text-xs sm:text-sm text-black dark:text-white truncate">
+                      CHENNAI, TAMIL NADU
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              {/* Coursework Tags */}
+              <div className="pt-4 border-t-2 border-black dark:border-white flex flex-wrap items-center gap-2">
+                <span className="font-mono text-xs font-bold uppercase text-gray-700 dark:text-gray-300 mr-2">
+                  KEY COURSEWORK:
+                </span>
+                {['Data Structures', 'Algorithms', 'Database Management', 'Object-Oriented Programming', 'Web Technologies', 'Software Engineering'].map((course) => (
+                  <span key={course} className="neo-tag">
+                    {course}
+                  </span>
+                ))}
+              </div>
             </div>
+
           </motion.div>
         </div>
+
       </div>
     </section>
   );

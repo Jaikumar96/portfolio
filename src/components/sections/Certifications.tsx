@@ -1,76 +1,82 @@
 import { motion } from 'framer-motion';
-import { FiAward, FiExternalLink } from 'react-icons/fi';
+import { FiAward, FiExternalLink, FiCheckCircle } from 'react-icons/fi';
 import { useInView } from '../../hooks/useAnimations';
 import { certifications } from '../../constants/data';
 
 const Certifications = () => {
   const [ref, isInView] = useInView(0.2);
 
+  const cardBanners = ['bg-neo-yellow', 'bg-neo-cyan', 'bg-neo-lime', 'bg-neo-pink'];
+
   return (
     <section
       id="certifications"
-      className="section-padding bg-white dark:bg-dark-bg"
+      className="section-padding bg-neo-bg dark:bg-neo-dark-bg relative"
       ref={ref as any}
     >
-      <div className="container-custom">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          className="text-center mb-16"
+          className="text-center max-w-3xl mx-auto mb-16"
         >
-          <h2 className="section-title">Certifications</h2>
-          <p className="section-subtitle">Professional certifications and courses completed</p>
+          <div className="inline-block bg-neo-orange text-black px-4 py-1 border-[3px] border-black dark:border-white shadow-neo-sm font-display font-black text-xs uppercase tracking-widest mb-3">
+            VERIFIED CREDENTIALS
+          </div>
+          <h2 className="section-title">CERTIFICATIONS</h2>
+          <p className="section-subtitle mx-auto">
+            Professional certifications from Udemy, Coursera, and Cisco.
+          </p>
         </motion.div>
 
         {/* Certifications Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {certifications.map((cert, index) => (
             <motion.div
               key={cert.id}
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: index * 0.1 }}
-              whileHover={{ scale: 1.02, y: -5 }}
-              className="card p-6"
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              whileHover={{ y: -6, rotate: index % 2 === 0 ? 1 : -1 }}
+              className="neo-card bg-white dark:bg-neo-dark-card border-[3px]"
             >
-              {/* Icon */}
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-mocha-100 dark:bg-mocha-900 rounded-lg flex-shrink-0">
-                  <FiAward className="text-mocha-600 dark:text-mocha-400" size={24} />
+              {/* Card Banner */}
+              <div className={`${cardBanners[index % cardBanners.length]} text-black border-b-[3px] border-black p-4 flex items-center justify-between`}>
+                <div className="flex items-center gap-2 font-display font-black text-sm uppercase">
+                  <FiAward className="text-xl" />
+                  <span>{cert.issuer}</span>
                 </div>
+                <span className="font-mono text-xs font-bold bg-black text-white px-2.5 py-0.5 rounded">
+                  {cert.date}
+                </span>
+              </div>
 
-                <div className="flex-1">
-                  {/* Title */}
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
-                    {cert.title}
-                  </h3>
+              <div className="p-6">
+                <h3 className="font-display font-black text-xl uppercase tracking-tight text-black dark:text-white mb-3">
+                  {cert.title}
+                </h3>
 
-                  {/* Issuer & Date */}
-                  <div className="flex flex-wrap items-center gap-2 mb-2">
-                    <span className="text-mocha-600 dark:text-mocha-400 font-semibold">
-                      {cert.issuer}
-                    </span>
-                    <span className="text-gray-400">•</span>
-                    <span className="text-gray-600 dark:text-gray-400 text-sm">{cert.date}</span>
+                {cert.duration && (
+                  <div className="inline-block bg-gray-100 dark:bg-gray-800 text-black dark:text-white font-mono text-xs font-bold px-3 py-1 border-2 border-black dark:border-white mb-4">
+                    DURATION: {cert.duration}
                   </div>
+                )}
 
-                  {/* Duration */}
-                  {cert.duration && (
-                    <div className="text-sm text-gray-600 dark:text-gray-400 mb-3">
-                      {cert.duration}
-                    </div>
-                  )}
+                <div className="pt-3 border-t-2 border-black dark:border-white flex items-center justify-between">
+                  <span className="flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">
+                    <FiCheckCircle /> VERIFIED COMPLETION
+                  </span>
 
-                  {/* Credential Link */}
                   {cert.credentialUrl && cert.credentialUrl !== '#' && (
                     <a
                       href={cert.credentialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-mocha-600 dark:text-mocha-400 hover:underline text-sm font-medium"
+                      className="font-display font-black text-xs uppercase underline text-black dark:text-white hover:text-neo-pink flex items-center gap-1"
                     >
-                      View Credential <FiExternalLink size={14} />
+                      VIEW CREDENTIAL <FiExternalLink size={12} />
                     </a>
                   )}
                 </div>
@@ -78,6 +84,7 @@ const Certifications = () => {
             </motion.div>
           ))}
         </div>
+
       </div>
     </section>
   );

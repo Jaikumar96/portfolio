@@ -1,6 +1,6 @@
 import { useState, FormEvent } from 'react';
 import { motion } from 'framer-motion';
-import { FiMail, FiPhone, FiMapPin, FiSend, FiGithub, FiLinkedin } from 'react-icons/fi';
+import { FiMail, FiPhone, FiMapPin, FiSend, FiGithub, FiLinkedin, FiCheckCircle, FiAlertTriangle } from 'react-icons/fi';
 import { SiLeetcode } from 'react-icons/si';
 import emailjs from '@emailjs/browser';
 import { useInView } from '../../hooks/useAnimations';
@@ -21,16 +21,15 @@ const Contact = () => {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
-    // Validation
     if (!formData.name || !formData.email || !formData.message) {
       setStatus('error');
-      setErrorMessage('Please fill in all required fields.');
+      setErrorMessage('PLEASE FILL IN ALL REQUIRED FIELDS (NAME, EMAIL, MESSAGE).');
       return;
     }
 
     if (!validateEmail(formData.email)) {
       setStatus('error');
-      setErrorMessage('Please enter a valid email address.');
+      setErrorMessage('PLEASE ENTER A VALID EMAIL ADDRESS.');
       return;
     }
 
@@ -38,7 +37,6 @@ const Contact = () => {
     setErrorMessage('');
 
     try {
-      // EmailJS configuration - replace with your actual values
       const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'YOUR_SERVICE_ID';
       const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID';
       const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY';
@@ -62,184 +60,202 @@ const Contact = () => {
     } catch (error) {
       console.error('Email send error:', error);
       setStatus('error');
-      setErrorMessage('Failed to send message. Please try again or email directly.');
+      setErrorMessage('FAILED TO SEND MESSAGE. PLEASE EMAIL DIRECTLY VIA JAIKUMARFOCUS@GMAIL.COM');
     }
   };
 
   const contactInfo = [
-    { icon: FiMail, label: 'Email', value: personalInfo.email, href: `mailto:${personalInfo.email}` },
-    { icon: FiPhone, label: 'Phone', value: personalInfo.phone, href: `tel:${personalInfo.phone}` },
-    { icon: FiMapPin, label: 'Location', value: personalInfo.location, href: null },
+    { icon: FiMail, label: 'EMAIL DIRECT', value: personalInfo.email, href: `mailto:${personalInfo.email}`, bg: 'bg-neo-yellow' },
+    { icon: FiPhone, label: 'PHONE / WHATSAPP', value: personalInfo.phone, href: `tel:${personalInfo.phone}`, bg: 'bg-neo-cyan' },
+    { icon: FiMapPin, label: 'LOCATION', value: personalInfo.location, href: null, bg: 'bg-neo-lime' },
   ];
 
   const socialLinks = [
-    { icon: FiGithub, href: personalInfo.github, label: 'GitHub' },
-    { icon: FiLinkedin, href: personalInfo.linkedin, label: 'LinkedIn' },
-    { icon: SiLeetcode, href: personalInfo.leetcode, label: 'LeetCode' },
+    { icon: FiGithub, href: personalInfo.github, label: 'GitHub', bg: 'bg-neo-cyan hover:bg-cyan-300' },
+    { icon: FiLinkedin, href: personalInfo.linkedin, label: 'LinkedIn', bg: 'bg-neo-yellow hover:bg-yellow-300' },
+    { icon: SiLeetcode, href: personalInfo.leetcode, label: 'LeetCode', bg: 'bg-neo-pink text-white hover:bg-pink-400' },
   ];
 
   return (
-    <section id="contact" className="section-padding bg-white dark:bg-dark-bg" ref={ref as any}>
-      <div className="container-custom">
+    <section id="contact" className="section-padding bg-neo-bg dark:bg-neo-dark-bg relative" ref={ref as any}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          className="text-center mb-16"
+          className="text-center max-w-3xl mx-auto mb-16"
         >
-          <h2 className="section-title">Let's Connect</h2>
-          <p className="section-subtitle">Let's Build Something Amazing Together</p>
+          <div className="inline-block bg-neo-pink text-white px-4 py-1 border-[3px] border-black dark:border-white shadow-neo-sm font-display font-black text-xs uppercase tracking-widest mb-3">
+            START A CONVERSATION
+          </div>
+          <h2 className="section-title">LET'S CONNECT</h2>
+          <p className="section-subtitle mx-auto">
+            Available for full-time backend roles, contract projects, and technical discussions.
+          </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Contact Information */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
+          {/* Left Column: Contact Cards & Socials */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ delay: 0.2 }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-5 space-y-6"
           >
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-              Get In Touch
-            </h3>
-            <p className="text-gray-600 dark:text-gray-400 mb-8">
-              I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions. Feel free to reach out!
-            </p>
+            <div className="neo-card p-8 bg-white dark:bg-neo-dark-card border-[3px]">
+              <h3 className="font-display font-black text-2xl uppercase tracking-tight text-black dark:text-white mb-2">
+                GET IN TOUCH
+              </h3>
+              <p className="text-gray-800 dark:text-gray-200 font-sans text-sm font-medium mb-6">
+                Open to Java/Spring Boot development opportunities and AI project collaborations. Drop me a line!
+              </p>
 
-            {/* Contact Details */}
-            <div className="space-y-4 mb-8">
-              {contactInfo.map((info, index) => (
-                <motion.div
-                  key={info.label}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ delay: 0.3 + index * 0.1 }}
-                  className="flex items-center gap-4"
-                >
-                  <div className="p-3 bg-mocha-100 dark:bg-mocha-900 rounded-lg">
-                    <info.icon className="text-mocha-600 dark:text-mocha-400" size={20} />
+              {/* Direct Details Cards */}
+              <div className="space-y-4">
+                {contactInfo.map((info) => (
+                  <div
+                    key={info.label}
+                    className="border-2 border-black dark:border-white rounded-xl p-3.5 bg-gray-50 dark:bg-gray-800 shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#FFF] flex items-center gap-3.5"
+                  >
+                    <div className={`p-3 text-black border-2 border-black rounded-lg shadow-[2px_2px_0px_#000] ${info.bg}`}>
+                      <info.icon size={20} />
+                    </div>
+                    <div className="overflow-hidden">
+                      <div className="font-mono text-[10px] font-black uppercase text-gray-600 dark:text-gray-400 tracking-wider">
+                        {info.label}
+                      </div>
+                      {info.href ? (
+                        <a
+                          href={info.href}
+                          className="font-display font-bold text-sm text-black dark:text-white hover:underline truncate block"
+                        >
+                          {info.value}
+                        </a>
+                      ) : (
+                        <div className="font-display font-bold text-sm text-black dark:text-white truncate">
+                          {info.value}
+                        </div>
+                      )}
+                    </div>
                   </div>
-                  <div>
-                    <div className="text-sm text-gray-500 dark:text-gray-500">{info.label}</div>
-                    {info.href ? (
-                      <a
-                        href={info.href}
-                        className="text-gray-900 dark:text-white hover:text-mocha-600 dark:hover:text-mocha-400 transition-colors"
-                      >
-                        {info.value}
-                      </a>
-                    ) : (
-                      <div className="text-gray-900 dark:text-white">{info.value}</div>
-                    )}
-                  </div>
-                </motion.div>
-              ))}
+                ))}
+              </div>
             </div>
 
-            {/* Social Links */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={isInView ? { opacity: 1 } : {}}
-              transition={{ delay: 0.6 }}
-            >
-              <h4 className="font-semibold text-gray-900 dark:text-white mb-4">Follow Me</h4>
+            {/* Social Buttons Box */}
+            <div className="neo-card p-6 bg-neo-yellow dark:bg-neo-dark-card text-black dark:text-white border-[3px]">
+              <h4 className="font-display font-black text-lg uppercase tracking-tight mb-3">
+                DIRECT PROFILES
+              </h4>
               <div className="flex gap-4">
-                {socialLinks.map((social, index) => (
+                {socialLinks.map((social) => (
                   <motion.a
                     key={social.label}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    initial={{ opacity: 0, scale: 0 }}
-                    animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                    transition={{ delay: 0.7 + index * 0.1 }}
-                    whileHover={{ scale: 1.1, y: -5 }}
+                    whileHover={{ scale: 1.1, rotate: -4 }}
                     whileTap={{ scale: 0.95 }}
-                    className="p-3 bg-mocha-100 dark:bg-mocha-900 text-mocha-600 dark:text-mocha-400 rounded-lg hover:bg-mocha-600 hover:text-white dark:hover:bg-mocha-600 transition-colors"
+                    className={`p-3.5 text-black border-2 border-black shadow-[3px_3px_0px_#000] rounded-xl font-bold flex-1 flex justify-center items-center ${social.bg}`}
                     aria-label={social.label}
                   >
-                    <social.icon size={24} />
+                    <social.icon size={22} />
                   </motion.a>
                 ))}
               </div>
-            </motion.div>
+            </div>
           </motion.div>
 
-          {/* Contact Form */}
+          {/* Right Column: Neubrutalist Form */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ delay: 0.4 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="lg:col-span-7 neo-card p-8 bg-white dark:bg-neo-dark-card border-[3px]"
           >
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="border-b-[3px] border-black dark:border-white pb-4 mb-6">
+              <h3 className="font-display font-black text-2xl uppercase tracking-tight text-black dark:text-white">
+                SEND A DIRECT MESSAGE
+              </h3>
+              <span className="font-mono text-xs font-bold text-gray-700 dark:text-gray-300">
+                RESPONDS WITHIN 24 HOURS
+              </span>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-5">
               {/* Name */}
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Name *
+                <label htmlFor="name" className="block font-display font-black text-xs uppercase tracking-wider text-black dark:text-white mb-2">
+                  YOUR NAME *
                 </label>
                 <input
                   type="text"
                   id="name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-4 py-3 bg-gray-50 dark:bg-dark-card border border-gray-300 dark:border-dark-border rounded-lg focus:ring-2 focus:ring-mocha-500 focus:border-transparent transition-all outline-none text-gray-900 dark:text-white"
-                  placeholder="Your name"
+                  className="w-full px-4 py-3 min-h-[44px] bg-neo-bg dark:bg-neo-dark-bg border-2 border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#FFF] font-sans font-bold text-base text-black dark:text-white focus:outline-none focus:bg-white rounded-xl"
+                  placeholder="e.g. Alex Turner"
                 />
               </div>
 
               {/* Email */}
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Email *
+                <label htmlFor="email" className="block font-display font-black text-xs uppercase tracking-wider text-black dark:text-white mb-2">
+                  YOUR EMAIL ADDRESS *
                 </label>
                 <input
                   type="email"
                   id="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-4 py-3 bg-gray-50 dark:bg-dark-card border border-gray-300 dark:border-dark-border rounded-lg focus:ring-2 focus:ring-mocha-500 focus:border-transparent transition-all outline-none text-gray-900 dark:text-white"
-                  placeholder="your.email@example.com"
+                  className="w-full px-4 py-3 min-h-[44px] bg-neo-bg dark:bg-neo-dark-bg border-2 border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#FFF] font-sans font-bold text-base text-black dark:text-white focus:outline-none focus:bg-white rounded-xl"
+                  placeholder="alex@company.com"
                 />
               </div>
 
               {/* Subject */}
               <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Subject
+                <label htmlFor="subject" className="block font-display font-black text-xs uppercase tracking-wider text-black dark:text-white mb-2">
+                  SUBJECT / TOPIC
                 </label>
                 <input
                   type="text"
                   id="subject"
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  className="w-full px-4 py-3 bg-gray-50 dark:bg-dark-card border border-gray-300 dark:border-dark-border rounded-lg focus:ring-2 focus:ring-mocha-500 focus:border-transparent transition-all outline-none text-gray-900 dark:text-white"
-                  placeholder="What's this about?"
+                  className="w-full px-4 py-3 min-h-[44px] bg-neo-bg dark:bg-neo-dark-bg border-2 border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#FFF] font-sans font-bold text-base text-black dark:text-white focus:outline-none focus:bg-white rounded-xl"
+                  placeholder="e.g. Backend Opportunity / Project Inquiry"
                 />
               </div>
 
               {/* Message */}
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Message *
+                <label htmlFor="message" className="block font-display font-black text-xs uppercase tracking-wider text-black dark:text-white mb-2">
+                  MESSAGE DETAILS *
                 </label>
                 <textarea
                   id="message"
                   rows={5}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-4 py-3 bg-gray-50 dark:bg-dark-card border border-gray-300 dark:border-dark-border rounded-lg focus:ring-2 focus:ring-mocha-500 focus:border-transparent transition-all outline-none resize-none text-gray-900 dark:text-white"
-                  placeholder="Your message..."
+                  className="w-full px-4 py-3 min-h-[120px] bg-neo-bg dark:bg-neo-dark-bg border-2 border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#FFF] font-sans font-bold text-base text-black dark:text-white focus:outline-none focus:bg-white resize-none rounded-xl"
+                  placeholder="Tell me about your team, tech stack, or project goals..."
                 />
               </div>
 
-              {/* Status Messages */}
+              {/* Status Notifications */}
               {status === 'success' && (
-                <div className="p-4 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-lg">
-                  Message sent successfully! I'll get back to you soon.
+                <div className="p-4 bg-neo-lime text-black border-2 border-black font-mono font-bold text-xs flex items-center gap-2 shadow-[3px_3px_0px_#000]">
+                  <FiCheckCircle size={18} />
+                  <span>MESSAGE SENT SUCCESSFULLY! I WILL GET BACK TO YOU SOON.</span>
                 </div>
               )}
               {status === 'error' && (
-                <div className="p-4 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 rounded-lg">
-                  {errorMessage}
+                <div className="p-4 bg-neo-pink text-white border-2 border-black font-mono font-bold text-xs flex items-center gap-2 shadow-[3px_3px_0px_#000]">
+                  <FiAlertTriangle size={18} />
+                  <span>{errorMessage}</span>
                 </div>
               )}
 
@@ -247,15 +263,16 @@ const Contact = () => {
               <motion.button
                 type="submit"
                 disabled={status === 'sending'}
-                whileHover={{ scale: 1.02 }}
+                whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full btn-primary flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full neo-btn-primary justify-center text-lg py-4 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <FiSend size={20} />
-                {status === 'sending' ? 'Sending...' : 'Send Message'}
+                <FiSend size={22} />
+                <span>{status === 'sending' ? 'SENDING MESSAGE...' : 'SEND MESSAGE NOW'}</span>
               </motion.button>
             </form>
           </motion.div>
+
         </div>
       </div>
     </section>
